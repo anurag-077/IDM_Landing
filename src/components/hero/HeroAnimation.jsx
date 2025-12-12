@@ -5,7 +5,6 @@ const HeroAnimation = () => {
     const [lines, setLines] = useState([]);
 
     useEffect(() => {
-        // Generate particles
         const newParticles = Array.from({ length: 40 }, (_, i) => ({
             id: i,
             size: 2 + Math.random() * 4,
@@ -15,7 +14,6 @@ const HeroAnimation = () => {
             delay: Math.random() * 10
         }));
 
-        // Generate network lines
         const newLines = Array.from({ length: 15 }, (_, i) => ({
             id: i,
             width: 80 + Math.random() * 120,
@@ -29,11 +27,11 @@ const HeroAnimation = () => {
     }, []);
 
     return (
-        <div className="absolute top-0 left-0 w-full h-full z-0">
+        <div className="position-absolute top-0 start-0 w-100 h-100 hero-animation-layer">
             {particles.map((particle) => (
                 <div
                     key={`particle-${particle.id}`}
-                    className="absolute rounded-full bg-primary-green opacity-0 animate-particleFloat"
+                    className="hero-particle position-absolute"
                     style={{
                         width: `${particle.size}px`,
                         height: `${particle.size}px`,
@@ -47,10 +45,9 @@ const HeroAnimation = () => {
             {lines.map((line) => (
                 <div
                     key={`line-${line.id}`}
-                    className="absolute h-px"
+                    className="hero-line position-absolute"
                     style={{
                         width: `${line.width}px`,
-                        background: 'linear-gradient(90deg, transparent, rgba(68, 140, 116, 0.3), transparent)',
                         left: `${line.left}%`,
                         top: `${line.top}%`,
                         transform: `rotate(${line.angle}deg)`,

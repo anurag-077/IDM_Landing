@@ -38,18 +38,14 @@ const ScrollIndicator = () => {
     };
 
     return (
-        <div className="fixed right-8 top-1/2 -translate-y-1/2 z-[100] flex flex-col gap-2.5 max-md:hidden">
+        <div className="scroll-indicator d-none d-md-flex">
             {sections.map((section) => (
                 <div
                     key={section.id}
                     onClick={() => scrollToSection(section.id)}
-                    className={`w-3 h-3 rounded-full cursor-pointer transition-all duration-300 relative group
-            ${activeSection === section.id
-                            ? 'bg-primary-green scale-[1.3] shadow-[0_0_10px_#448c74]'
-                            : 'bg-white/20'
-                        }`}
+                    className={`indicator-dot ${activeSection === section.id ? 'active' : ''}`}
                 >
-                    <div className="absolute right-5 top-1/2 -translate-y-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="indicator-label">
                         {section.label}
                     </div>
                 </div>

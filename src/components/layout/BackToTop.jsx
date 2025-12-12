@@ -18,7 +18,7 @@ const BackToTop = () => {
     };
 
     return (
-        <div onClick={scrollToTop} className={`fixed bottom-8 right-8 w-[50px] h-[50px] bg-primary-green rounded-full flex justify-center items-center text-white text-xl cursor-pointer z-[99] shadow-[0_4px_15px_rgba(68,140,116,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(68,140,116,0.6)] ${visible ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+        <div onClick={scrollToTop} className={`back-to-top ${visible ? '' : 'hidden'}`} role="button" aria-label="Back to top">
             <ChevronUp size={24} />
         </div>
     );
